@@ -1,0 +1,736 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="GitHub 使用教学课程笔记，涵盖 Git 基础、仓库、分支、Pull Request、冲突、Actions、Pages 和团队协作。">
+  <meta name="theme-color" content="#172638">
+  <title>GitHub 使用教学｜课程笔记</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23111c2b'/%3E%3Ccircle cx='32' cy='32' r='19' fill='%23eaf0f6'/%3E%3Cpath d='M32 17c-8 0-14 6-14 14 0 6 4 11 10 13 1 0 1-1 1-1v-3c-4 1-5-1-5-1-1-2-2-3-2-3-2-1 0-1 0-1 2 0 3 2 3 2 2 3 5 2 6 2 0-1 1-3 2-3-4-1-8-2-8-8 0-2 1-4 2-5 0 0-1-2 0-5 0 0 2-1 5 2 2-1 5-1 7 0 3-3 5-2 5-2 1 3 0 5 0 5 2 1 2 3 2 5 0 6-4 7-8 8 1 1 1 2 1 3v5s0 1 2 1c6-2 10-7 10-13 0-8-6-14-14-14Z' fill='%23111c2b'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body data-course="github">
+  <div class="top-progress" id="top-progress" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="site-brand" href="./index.html">
+        <span class="brand-icon" aria-hidden="true">GH</span>
+        <span>GitHub 使用教学</span>
+      </a>
+      <nav class="header-nav" aria-label="课程导航">
+        <a href="./index.html">课程首页</a>
+        <a href="./deepseek.html">DeepSeek × Codex</a>
+        <a class="current" href="./github.html" aria-current="page">GitHub 教学</a>
+        <button type="button" onclick="window.print()">打印</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="course-shell">
+    <aside class="course-sidebar" aria-label="GitHub 课程目录">
+      <p class="sidebar-title">GitHub Course</p>
+      <div class="course-progress">
+        <div class="progress-ring" id="progress-ring" data-percent="0%"></div>
+        <div>
+          <strong>学习进度</strong>
+          <span id="progress-copy">已完成 0 / 16 节</span>
+        </div>
+      </div>
+      <nav class="toc-nav" id="toc-nav"></nav>
+    </aside>
+
+    <div class="course-main">
+      <section class="course-hero">
+        <p class="eyebrow">Course 02 · Development Collaboration</p>
+        <h1>GitHub 使用教学</h1>
+        <p>从版本控制的基本概念开始，完成第一次上传、日常提交流程、分支与 Pull Request，最后掌握 Actions、Pages 和团队协作。</p>
+        <div class="course-hero-stats">
+          <span>16 个章节</span>
+          <span>Windows PowerShell</span>
+          <span>Git 基础</span>
+          <span>团队协作</span>
+        </div>
+      </section>
+
+      <div class="search-panel">
+        <input id="course-search" type="search" placeholder="搜索命令、分支、冲突、Pages…" autocomplete="off" aria-label="搜索 GitHub 课程">
+        <button id="clear-search" type="button">清除</button>
+      </div>
+      <div class="search-status" id="search-status" role="status"></div>
+
+      <section class="lesson" id="github-01" data-title="Git 与 GitHub 基础认知">
+        <div class="lesson-card">
+          <div class="lesson-header">
+            <div>
+              <p class="lesson-kicker">Lesson 01 · 基本概念</p>
+              <h2>Git 与 GitHub 基础认知</h2>
+            </div>
+            <button class="complete-toggle" type="button" data-complete="github-01">○ 标记完成</button>
+          </div>
+          <p class="lesson-intro">Git 是本地版本控制工具，负责记录文件变化；GitHub 是基于 Git 的在线协作平台，负责托管仓库、代码审查和项目管理。</p>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>名称</th><th>作用</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Git</td><td>在本地记录版本、分支和提交历史</td></tr>
+                <tr><td>GitHub</td><td>在线托管仓库并提供 Pull Request、Issue 等协作功能</td></tr>
+                <tr><td>GitHub Desktop</td><td>Git 与 GitHub 的图形化客户端</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>核心概念</h3>
+          <div class="concept-grid">
+            <div class="concept"><strong>Repository 仓库</strong><span>项目及其完整历史。</span></div>
+            <div class="concept"><strong>Commit 提交</strong><span>一次带有说明的版本快照。</span></div>
+            <div class="concept"><strong>Branch 分支</strong><span>独立开发某组修改的工作线。</span></div>
+            <div class="concept"><strong>Remote 远程仓库</strong><span>托管在 GitHub 上的仓库副本。</span></div>
+            <div class="concept"><strong>Pull Request</strong><span>请求把分支修改合并到目标分支。</span></div>
+            <div class="concept"><strong>Issue</strong><span>记录缺陷、需求或任务。</span></div>
+            <div class="concept"><strong>Fork</strong><span>把仓库复制到自己的账号下。</span></div>
+            <div class="concept"><strong>Actions</strong><span>自动化测试、构建和部署流程。</span></div>
+          </div>
+
+          <div class="callout">
+            <strong>协作原则</strong>
+            <p>开始前先同步；每个提交只解决一个清晰问题；新功能在独立分支开发；通过 PR 合并；不提交密码和密钥。</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="lesson" id="github-02" data-title="安装 Git 与完成初始配置">
+        <div class="lesson-card">
+          <div class="lesson-header">
+            <div>
+              <p class="lesson-kicker">Lesson 02 · 环境准备</p>
+              <h2>安装 Git 与完成初始配置</h2>
+            </div>
+            <button class="complete-toggle" type="button" data-complete="github-02">○ 标记完成</button>
+          </div>
+          <p class="lesson-intro">安装 Git 后，先设置提交记录的姓名、邮箱和默认主分支名称。</p>
+
+          <div class="code-shell">
+            <div class="code-head"><span>PowerShell</span><button class="copy-button" type="button">复制</button></div>
+            <pre><code>git --version
+git config --global user.name "你的名字"
+git config --global user.email "你的GitHub邮箱"
+git config --global init.defaultBranch main</code></pre>
+          </div>
+
+          <h3>检查配置</h3>
+          <div class="code-shell">
+            <div class="code-head"><span>PowerShell</span><button class="copy-button" type="button">复制</button></div>
+            <pre><code>git config --global --list</code></pre>
+          </div>
+
+          <div class="callout warning">
+            <strong>提交邮箱</strong>
+            <p>提交记录会显示姓名和邮箱。如果不想公开私人邮箱，可以在 GitHub 邮箱设置中使用平台提供的 no-reply 地址。</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="lesson" id="github-03" data-title="账号安全与身份认证">
+        <div class="lesson-card">
+          <div class="lesson-header">
+            <div>
+              <p class="lesson-kicker">Lesson 03 · 安全认证</p>
+              <h2>账号安全与身份认证</h2>
+            </div>
+            <button class="complete-toggle" type="button" data-complete="github-03">○ 标记完成</button>
+          </div>
+          <p class="lesson-intro">创建 GitHub 账号后开启双重身份验证。命令行访问仓库时，常用 GitHub CLI、SSH 或 Personal Access Token，不应使用账号密码直接认证。</p>
+
+          <h3>方式一：GitHub CLI</h3>
+          <div class="code-shell">
+            <div class="code-head"><span>PowerShell</span><button class="copy-button" type="button">复制</button></div>
+            <pre><code>gh auth login
+gh auth status</code></pre>
+          </div>
+          <p>按提示选择 GitHub.com 和 HTTPS，再通过浏览器完成授权。</p>
+
+          <h3>方式二：SSH</h3>
+          <div class="code-shell">
+            <div class="code-head"><span>PowerShell</span><button class="copy-button" type="button">复制</button></div>
+            <pre><code>ssh-keygen -t ed25519 -C "你的GitHub邮箱"
+Get-Content $env:USERPROFILE\.ssh\id_ed25519.pub
+ssh -T git@github.com</code></pre>
+          </div>
+          <p>把以 <code>.pub</code> 结尾的公钥添加到 GitHub 的 SSH keys 页面。私钥文件不能上传或分享。</p>
+
+          <div class="callout danger">
+            <strong>敏感信息</strong>
+            <p>不要把账号密码、私钥、PAT 或个人访问令牌粘贴到公开页面、聊天记录或代码仓库。</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="lesson" id="github-04" data-title="创建仓库并上传第一个项目">
+        <div class="lesson-card">
+          <div class="lesson-header">
+            <div>
+              <p class="lesson-kicker">Lesson 04 · 第一次上传</p>
+              <h2>创建仓库并上传第一个项目</h2>
+            </div>
+            <button class="complete-toggle" type="button" data-complete="github-04">○ 标记完成</button>
+          </div>
+          <p class="lesson-intro">在 GitHub 创建仓库时，选择 Public 或 Private，并决定是否自动生成 README、.gitignore 和 License。</p>
+
+          <h3>已有本地项目时</h3>
+          <div class="code-shell">
+            <div class="code-head"><span>PowerShell</span><button class="copy-button" type="button">复制</button></div>
+            <pre><code>cd C:\Projects\my-app
+git init -b main
+git add .
+git commit -m "chore: initialize project"
+git remote add origin https://github.com/你的用户名/my-app.git
+git push -u origin main</code></pre>
+          </div>
+
+          <h3>先在 GitHub 创建仓库时</h3>
+          <div class="code-shell">
+            <div class="code-head"><span>PowerShell</span><button class="copy-button" type="button">复制</button></div>
+            <pre><code>cd C:\Projects
+git clone https://github.com/你的用户名/my-app.git
+cd my-app</code></pre>
+          </div>
+
+          <div class="callout warning">
+            <strong>避免首次无关合并</strong>
+            <p>从已有本地项目上传时，创建 GitHub 仓库可以暂不勾选 README、.gitignore 和 License，先把本地内容整理好后再统一提交。</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="lesson" id="github-05" data-title="日常提交的完整流程">
+        <div class="lesson-card">
+          <div class="lesson-header">
+            <div>
+              <p class="lesson-kicker">Lesson 05 · 日常开发</p>
+              <h2>日常提交的完整流程</h2>
+            </div>
+            <button class="complete-toggle" type="button" data-complete="github-05">○ 标记完成</button>
+          </div>
+          <p class="lesson-intro">每天开发时先同步主分支，再从主分支创建功能分支，修改、检查、提交并推送。</p>
+
+          <div class="code-shell">
+            <div class="code-head"><span>PowerShell</span><button class="copy-button" type="button">复制</button></div>
+            <pre><code>git switch main
+git pull --ff-only
+git switch -c feature/login-validation
+git status
+git diff
+git add 文件路径
+git commit -m "feat: add login validation"
+git push -u origin feature/login-validation</code></pre>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>命令</th><th>作用</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><code>git add</code></td><td>把选中修改放入暂存区</td></tr>
+                <tr><td><code>git commit</code></td><td>在本地创建版本快照</td></tr>
+                <tr><td><code>git push</code></td><td>把本地提交上传到 GitHub</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>提交说明</h3>
+          <p>推荐使用“类型: 简短说明”，例如 <code>feat: add password reset</code>、<code>fix: handle empty response</code>、<code>docs: update README</code>。避免只写 <code>update</code> 或 <code>fix bug</code>。</p>
+        </div>
+      </section>
+
+      <section class="lesson" id="github-06" data-title="分支管理与远程同步">
+        <div class="lesson-card">
+          <div class="lesson-header">
+            <div>
+              <p class="lesson-kicker">Lesson 06 · 分支</p>
+              <h2>分支管理与远程同步</h2>
+            </div>
+            <button class="complete-toggle" type="button" data-complete="github-06">○ 标记完成</button>
+          </div>
+          <p class="lesson-intro">主分支应尽量保持稳定，新功能、修复和文档修改可以分别放在独立分支中。</p>
+
+          <div class="code-shell">
+            <div class="code-head"><span>PowerShell</span><button class="copy-button" type="button">复制</button></div>
+            <pre><code>git branch
+git branch -a
+git switch main
+git switch -c feature/user-profile
+git switch feature/user-profile
+git merge feature/user-profile
+git branch -d feature/user-profile</code></pre>
+          </div>
+
+          <h3>fetch、pull、push</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>命令</th><th>结果</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><code>git fetch</code></td><td>获取远程更新，不修改当前工作区</td></tr>
+                <tr><td><code>git pull</code></td><td>获取远程更新并整合到当前分支</td></tr>
+                <tr><td><code>git push</code></td><td>上传本地提交</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="callout">
+            <strong>merge 与 rebase</strong>
+            <p>merge 保留分支合并结构；rebase 让历史更平直。个人分支可按团队规范整理历史，多人共享分支不要随意 rebase 或强推。</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="lesson" id="github-07" data-title="Pull Request 与代码审查">
+        <div class="lesson-card">
+          <div class="lesson-header">
+            <div>
+              <p class="lesson-kicker">Lesson 07 · 协作核心</p>
+              <h2>Pull Request 与代码审查</h2>
+            </div>
+            <button class="complete-toggle" type="button" data-complete="github-07">○ 标记完成</button>
+          </div>
+          <p class="lesson-intro">Pull Request 让修改可审查、可讨论、可追踪。创建 PR 时注意 base 是目标分支，compare 是包含修改的分支。</p>
+
+          <h3>PR 描述模板</h3>
+          <div class="code-shell">
+            <div class="code-head"><span>Markdown</span><button class="copy-button" type="button">复制</button></div>
+            <pre><code>## 做了什么
+
+- 增加登录表单校验
+- 补充错误提示
+
+## 为什么
+
+避免空密码和非法邮箱被提交。
+
+## 如何验证
+
+- [ ] npm test 通过
+- [ ] 手工验证空邮箱提示
+- [ ] 手工验证非法邮箱提示
+
+## 关联 Issue
+
+Closes #12</code></pre>
+          </div>
+
+          <h3>常见合并方式</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>方式</th><th>结果</th><th>适合场景</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Merge commit</td><td>保留完整分支结构</td><td>希望保留开发脉络</td></tr>
+                <tr><td>Squash and merge</td><td>把 PR 合成一个提交</td><td>主分支保持简洁</td></tr>
+                <tr><td>Rebase and merge</td><td>形成线性历史</td><td>团队偏好线性提交</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <p>PR 尽量小而集中；代码修改后继续向同一分支推送，Pull Request 会自动更新。</p>
+        </div>
+      </section>
+
+      <section class="lesson" id="github-08" data-title="解决合并冲突">
+        <div class="lesson-card">
+          <div class="lesson-header">
+            <div>
+              <p class="lesson-kicker">Lesson 08 · 冲突处理</p>
+              <h2>解决合并冲突</h2>
+            </div>
+            <button class="complete-toggle" type="button" data-complete="github-08">○ 标记完成</button>
+          </div>
+          <p class="lesson-intro">两个分支修改了同一文件的同一区域，Git 无法自动判断保留哪一处时，就会产生冲突。</p>
+
+          <div class="code-shell">
+            <div class="code-head"><span>冲突标记示例</span><button class="copy-button" type="button">复制</button></div>
+            <pre><code>&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD
+当前分支的内容
+=======
+要合并进来的内容
+&gt;&gt;&gt;&gt;&gt;&gt;&gt; feature/other</code></pre>
+          </div>
+
+          <ol class="steps">
+            <li>运行 <code>git status</code> 查看冲突文件。</li>
+            <li>打开文件，根据需求保留、删除或重组内容。</li>
+            <li>删除全部冲突标记。</li>
+            <li>运行测试并检查最终文件。</li>
+            <li>执行 <code>git add 冲突文件</code> 和 <code>git commit</code>。</li>
+          </ol>
+
+          <p>rebase 冲突解决后使用 <code>git rebase --continue</code>；完全放弃本次操作可以使用 <code>git merge --abort</code> 或 <code>git rebase --abort</code>。</p>
+        </div>
+      </section>
+
+      <section class="lesson" id="github-09" data-title="Issue 与项目管理">
+        <div class="lesson-card">
+          <div class="lesson-header">
+            <div>
+              <p class="lesson-kicker">Lesson 09 · 任务管理</p>
+              <h2>Issue 与项目管理</h2>
+            </div>
+            <button class="complete-toggle" type="button" data-complete="github-09">○ 标记完成</button>
+          </div>
+          <p class="lesson-intro">Issue 用来记录缺陷、功能建议、文档改进和开发任务。清晰的 Issue 可以减少反复沟通。</p>
+
+          <h3>高质量缺陷报告</h3>
+          <div class="code-shell">
+            <div class="code-head"><span>Issue Template</span><button class="copy-button" type="button">复制</button></div>
+            <pre><code>### 问题
+保存设置为空标题时，页面没有显示错误提示。
+
+### 复现步骤
+1. 打开设置页
+2. 清空标题
+3. 点击保存
+
+### 预期
+显示“标题不能为空”，阻止保存。
+
+### 实际
+请求成功，但列表中没有新增记录。
+
+### 环境
+Chrome 最新版 / Windows 11</code></pre>
+          </div>
+
+          <div class="concept-grid">
+            <div class="concept"><strong>Labels</strong><span>区分 bug、docs、good first issue 等类型。</span></div>
+            <div class="concept"><strong>Assignees</strong><span>指定负责人。</span></div>
+            <div class="concept"><strong>Milestones</strong><span>把任务归入版本或阶段。</span></div>
+            <div class="concept"><strong>Projects</strong><span>用看板管理任务状态。</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="lesson" id="github-10" data-title="撤销、恢复与安全回滚">
+        <div class="lesson-card">
+          <div class="lesson-header">
+            <div>
+              <p class="lesson-kicker">Lesson 10 · 撤销操作</p>
+              <h2>撤销、恢复与安全回滚</h2>
+            </div>
+            <button class="complete-toggle" type="button" data-complete="github-10">○ 标记完成</button>
+          </div>
+          <p class="lesson-intro">撤销前先判断修改是否已经暂存、提交或推送。共享分支优先使用 revert，不要通过重置命令改写公共历史。</p>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>目标</th><th>命令</th><th>注意</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>放弃未暂存修改</td><td><code>git restore 文件</code></td><td>会丢弃该文件修改</td></tr>
+                <tr><td>取消暂存</td><td><code>git restore --staged 文件</code></td><td>文件修改仍保留</td></tr>
+                <tr><td>修改最近本地提交</td><td><code>git commit --amend</code></td><td>会改写最近提交</td></tr>
+                <tr><td>撤销已公开提交</td><td><code>git revert 提交ID</code></td><td>产生新提交，适合共享分支</td></tr>
+                <tr><td>撤回未推送提交</td><td><code>git reset --soft HEAD~1</code></td><td>先确认确实未推送</td></tr>
+                <tr><td>查看误操作记录</td><td><code>git reflog</code></td><td>查询行为本身安全</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="callout warning">
+            <strong>谨慎执行</strong>
+            <p>执行会丢弃修改的命令前，可以先创建备份分支：<code>git branch backup/before-reset</code>。</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="lesson" id="github-11" data-title=".gitignore 与敏感信息保护">
+        <div class="lesson-card">
+          <div class="lesson-header">
+            <div>
+              <p class="lesson-kicker">Lesson 11 · 仓库安全</p>
+              <h2>.gitignore 与敏感信息保护</h2>
+            </div>
+            <button class="complete-toggle" type="button" data-complete="github-11">○ 标记完成</button>
+          </div>
+          <p class="lesson-intro">依赖目录、构建产物、本地配置、密钥和日志通常不应提交到仓库。</p>
+
+          <div class="code-shell">
+            <div class="code-head"><span>.gitignore</span><button class="copy-button" type="button">复制</button></div>
+            <pre><code>node_modules/
+dist/
+bin/
+
+.env
+.env.local
+*.key
+*.pem
+
+.vscode/
+.idea/
+
+.DS_Store
+Thumbs.db
+*.log</code></pre>
+          </div>
+
+          <h3>文件已经被跟踪后才加入忽略</h3>
+          <div class="code-shell">
+            <div class="code-head"><span>PowerShell</span><button class="copy-button" type="button">复制</button></div>
+            <pre><code>git rm --cached .env
+git commit -m "chore: stop tracking local env file"</code></pre>
+          </div>
+
+          <div class="callout danger">
+            <strong>密钥一旦公开就应视为泄露</strong>
+            <p>立即撤销并轮换密钥，从当前代码中移除，再根据影响范围清理历史。只删除最新文件中的文本并不足以保护已经泄露的凭证。</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="lesson" id="github-12" data-title="README、许可证与社区文件">
+        <div class="lesson-card">
+          <div class="lesson-header">
+            <div>
+              <p class="lesson-kicker">Lesson 12 · 项目说明</p>
+              <h2>README、许可证与社区文件</h2>
+            </div>
+            <button class="complete-toggle" type="button" data-complete="github-12">○ 标记完成</button>
+          </div>
+          <p class="lesson-intro">README 是访问者最先阅读的内容，至少应说明项目是什么、如何安装、如何运行和如何测试。</p>
+
+          <div class="code-shell">
+            <div class="code-head"><span>README.md</span><button class="copy-button" type="button">复制</button></div>
+            <pre><code># 项目名称
+
+一句话说明项目解决什么问题。
+
+## 功能
+
+## 环境要求
+
+## 安装
+
+## 使用
+
+## 测试
+
+## 目录结构
+
+## 贡献方式
+
+## 许可证</code></pre>
+          </div>
+
+          <div class="concept-grid">
+            <div class="concept"><strong>LICENSE</strong><span>明确他人可以如何使用、修改和分发项目。</span></div>
+            <div class="concept"><strong>CONTRIBUTING.md</strong><span>说明贡献流程、规范和测试要求。</span></div>
+            <div class="concept"><strong>SECURITY.md</strong><span>说明安全问题如何私下报告。</span></div>
+            <div class="concept"><strong>CHANGELOG.md</strong><span>记录各版本的主要变化。</span></div>
+          </div>
+
+          <p>公开仓库不等于允许任何人任意使用；应主动选择 MIT、Apache-2.0、GPL 等许可证。</p>
+        </div>
+      </section>
+
+      <section class="lesson" id="github-13" data-title="GitHub Actions 自动化">
+        <div class="lesson-card">
+          <div class="lesson-header">
+            <div>
+              <p class="lesson-kicker">Lesson 13 · 自动化</p>
+              <h2>GitHub Actions 自动化</h2>
+            </div>
+            <button class="complete-toggle" type="button" data-complete="github-13">○ 标记完成</button>
+          </div>
+          <p class="lesson-intro">Actions 可以在推送或创建 Pull Request 时自动执行测试、构建和部署。</p>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>概念</th><th>含义</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Workflow</td><td>一个自动化流程，放在 <code>.github/workflows/</code></td></tr>
+                <tr><td>Event</td><td>触发事件，如 <code>push</code>、<code>pull_request</code></td></tr>
+                <tr><td>Job</td><td>流程中的一组任务</td></tr>
+                <tr><td>Step</td><td>Job 中的单个步骤</td></tr>
+                <tr><td>Runner</td><td>执行任务的机器</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="code-shell">
+            <div class="code-head"><span>.github/workflows/ci.yml</span><button class="copy-button" type="button">复制</button></div>
+            <pre><code>name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Run tests
+        run: echo "Replace with install and test commands"</code></pre>
+          </div>
+
+          <div class="callout warning">
+            <strong>安全建议</strong>
+            <p>给 Token 设置最小权限；第三方 Action 尽量固定到完整提交 SHA；密钥使用 GitHub Secrets，不要写入工作流文件。</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="lesson" id="github-14" data-title="使用 GitHub Pages 发布网站">
+        <div class="lesson-card">
+          <div class="lesson-header">
+            <div>
+              <p class="lesson-kicker">Lesson 14 · 网站发布</p>
+              <h2>使用 GitHub Pages 发布网站</h2>
+            </div>
+            <button class="complete-toggle" type="button" data-complete="github-14">○ 标记完成</button>
+          </div>
+          <p class="lesson-intro">GitHub Pages 可以免费托管静态网站，适合项目文档、个人主页和前端演示。</p>
+
+          <ol class="steps">
+            <li>确认仓库包含 <code>index.html</code>，并能正常打开。</li>
+            <li>进入仓库 <strong>Settings → Pages</strong>。</li>
+            <li>选择从分支发布，或通过 GitHub Actions 部署。</li>
+            <li>选择 <code>main</code> 分支和根目录。</li>
+            <li>保存设置并等待 Pages 构建完成。</li>
+            <li>访问 <code>https://用户名.github.io/仓库名/</code>。</li>
+          </ol>
+
+          <div class="callout">
+            <strong>静态站点边界</strong>
+            <p>Pages 适合 HTML、CSS、JavaScript 和静态资源，不适合直接运行需要持久服务端环境的后端程序或数据库。</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="lesson" id="github-15" data-title="常见问题与修复方法">
+        <div class="lesson-card">
+          <div class="lesson-header">
+            <div>
+              <p class="lesson-kicker">Lesson 15 · 排错</p>
+              <h2>常见问题与修复方法</h2>
+            </div>
+            <button class="complete-toggle" type="button" data-complete="github-15">○ 标记完成</button>
+          </div>
+
+          <details open>
+            <summary>Authentication failed</summary>
+            <p>认证方式或凭据失效。使用 <code>gh auth login</code>、SSH 或有效 PAT，不要把账号密码直接用于 Git 认证。</p>
+          </details>
+          <details>
+            <summary>Permission denied (publickey)</summary>
+            <p>SSH 公钥可能未添加到 GitHub，或个人密钥未加载。检查 SSH keys，并运行 <code>ssh -T git@github.com</code>。</p>
+          </details>
+          <details>
+            <summary>Updates were rejected</summary>
+            <p>远程分支包含本地没有的提交。先执行 <code>git pull</code> 或 <code>git fetch</code>，解决冲突后再推送。</p>
+          </details>
+          <details>
+            <summary>src refspec main does not match any</summary>
+            <p>本地可能还没有提交，或分支名称不正确。检查 <code>git log</code> 和 <code>git branch</code>。</p>
+          </details>
+          <details>
+            <summary>remote origin already exists</summary>
+            <p>已经配置过 origin。用 <code>git remote -v</code> 检查，再用 <code>git remote set-url origin 新地址</code> 修正。</p>
+          </details>
+          <details>
+            <summary>提交显示错误作者</summary>
+            <p>检查局部和全局 user.name、user.email 配置。用 <code>git config --show-origin --get-regexp "user\."</code> 查看配置来源。</p>
+          </details>
+          <details>
+            <summary>文件过大导致推送失败</summary>
+            <p>检查是否误提交构建产物、数据库或视频，必要时使用 Git LFS，或在大文件进入历史前将其移除。</p>
+          </details>
+        </div>
+      </section>
+
+      <section class="lesson" id="github-16" data-title="七天练习与命令速查">
+        <div class="lesson-card">
+          <div class="lesson-header">
+            <div>
+              <p class="lesson-kicker">Lesson 16 · 课程总结</p>
+              <h2>七天练习与命令速查</h2>
+            </div>
+            <button class="complete-toggle" type="button" data-complete="github-16">○ 标记完成</button>
+          </div>
+
+          <h3>七天练习</h3>
+          <ol class="steps">
+            <li>安装 Git，配置姓名和邮箱，完成一次 clone、修改、commit、push。</li>
+            <li>在普通目录执行 git init，完成至少三次有意义提交。</li>
+            <li>创建功能分支并修改 README。</li>
+            <li>完成第一个 Pull Request，写清背景和验证方式。</li>
+            <li>制造并解决一次合并冲突。</li>
+            <li>完善 README、.gitignore、License，并创建 Issue。</li>
+            <li>创建 Actions 工作流并通过 Pages 发布网站。</li>
+          </ol>
+
+          <h3>命令速查</h3>
+          <div class="code-shell">
+            <div class="code-head"><span>Git / PowerShell</span><button class="copy-button" type="button">复制</button></div>
+            <pre><code>git init -b main
+git clone 仓库地址
+git status
+git diff
+git diff --staged
+git log --oneline --graph --decorate --all
+git add 文件
+git commit -m "feat: describe change"
+git switch -c feature/name
+git switch main
+git merge 分支名
+git fetch origin
+git pull --ff-only
+git push -u origin 分支名
+git restore 文件
+git restore --staged 文件
+git revert 提交ID
+git reflog</code></pre>
+          </div>
+
+          <h3>结课标准</h3>
+          <ul>
+            <li>能区分本地 Git 提交和 GitHub 在线仓库。</li>
+            <li>能创建仓库、配置远程地址并推送项目。</li>
+            <li>能通过功能分支和 Pull Request 完成协作。</li>
+            <li>能阅读 diff、处理冲突并避免提交敏感信息。</li>
+            <li>能看懂 Actions 运行结果并使用 Pages 发布静态网站。</li>
+          </ul>
+
+          <div class="resource-links">
+            <a href="https://docs.github.com/zh/repositories/creating-and-managing-repositories/quickstart-for-repositories" target="_blank" rel="noopener">GitHub 仓库快速入门 ↗</a>
+            <a href="https://docs.github.com/zh/pull-requests" target="_blank" rel="noopener">Pull Request 文档 ↗</a>
+            <a href="https://docs.github.com/zh/actions" target="_blank" rel="noopener">GitHub Actions ↗</a>
+            <a href="https://docs.github.com/zh/pages" target="_blank" rel="noopener">GitHub Pages ↗</a>
+          </div>
+        </div>
+      </section>
+
+      <footer class="page-footer">
+        <span>GitHub 使用教学 · Course 02</span>
+        <button type="button" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">返回顶部 ↑</button>
+      </footer>
+    </div>
+  </main>
+
+  <script src="./course.js"></script>
+</body>
+</html>
